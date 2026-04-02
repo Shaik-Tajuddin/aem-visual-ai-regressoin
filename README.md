@@ -118,11 +118,14 @@ AEM pages often keep the network busy (analytics, long polling). In the sidebar,
 
 | Path | Role |
 |------|------|
-| `app.py` | Streamlit UI and run orchestration |
-| `src/screenshot.py` | Playwright capture |
-| `src/compare.py` | MSE / heatmap diff |
-| `src/ollama_service.py` | Text + vision calls to Ollama |
-| `outputs/` | Run screenshots and diffs (gitignored) |
+| `app.py` | Streamlit UI (sidebar: capture, SSIM threshold, Ollama, report options) |
+| `core/capture.py` | Playwright full-page capture (one browser per row) |
+| `core/compare.py` | SSIM metrics + diff heatmap |
+| `core/pipeline.py` | Capture → compare → vision LLM → result row |
+| `core/llm.py` | Ollama vision chat + connection check |
+| `core/reporting.py` | DataFrame + Excel with embedded images |
+| `core/config.py` | Env defaults (`OLLAMA_HOST`, `OLLAMA_VISION_MODEL`, `SCREENSHOTS_DIR`, `SSIM_PASS_THRESHOLD`, capture timeouts) |
+| `screenshots/` | Run screenshots and diffs (created at runtime; gitignore if desired) |
 
 ## License
 
